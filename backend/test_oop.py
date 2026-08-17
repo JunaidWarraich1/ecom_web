@@ -36,13 +36,14 @@ def run_tests():
     
     calculator = OrderCalculator()
     
-    # --- Test 1: Empty Order cannot be created/confirmed ---
-    print("\nTest 1: Empty Order should raise EmptyOrderException...")
+    # --- Test 1: Empty Order cannot be confirmed ---
+    print("\nTest 1: Empty Order should raise EmptyOrderException on confirmation...")
+    ord_empty = Order("ord-empty", c1, [])
     try:
-        Order("ord-empty", c1, [])
-        print("FAIL: Created order with no items!")
+        ord_empty.confirm()
+        print("FAIL: Confirmed order with no items!")
     except EmptyOrderException as e:
-        print(f"PASS: Caught expected exception: {e}")
+        print(f"PASS: Caught expected exception on confirmation: {e}")
         
     # --- Test 2: Encapsulation & Stock limits ---
     print("\nTest 2: Insufficient stock should raise InsufficientStockException...")

@@ -105,10 +105,10 @@ class Order:
     # CREATED -> CONFIRMED -> PAID -> PROCESSING -> SHIPPED -> DELIVERED
     # CANCELLED, REFUNDED
     
-    def __init__(self, order_id: str, customer: Customer, items: list[OrderItem]):
+    def __init__(self, order_id: str, customer: Customer, items: list[OrderItem] = None):
         self._order_id = order_id
         self._customer = customer
-        self._items = items  # Composition: Order owns these OrderItems
+        self._items = list(items) if items is not None else []  # Composition: Order owns these OrderItems
         self._status = "CREATED"
         
         self._payment_method = None
@@ -118,9 +118,7 @@ class Order:
         self._invoice = None
         self._refund = None
         self._payment_transaction = None
-        
-        if not items:
-            raise EmptyOrderException()
+        self._total_amount = 0.0
 
     @property
     def order_id(self) -> str:
@@ -163,6 +161,42 @@ class Order:
     def payment_transaction(self) -> dict:
         return self._payment_transaction
 
+    @property
+    def total_amount(self) -> float:
+        return self._total_amount
+
+    def add_item(self, product: Product, quantity: int = 1) -> None:
+        if self._status != "CREATED":
+            raise InvalidStateTransitionException(self._status, f"ADD_ITEM({product.name})")
+        if quantity <= 0:
+            raise ValueError("Quantity must be greater than zero.")
+            
+        for item in self._items:
+            if item.product.product_id == product.product_id:
+                item._quantity += quantity
+                return
+        
+        self._items.append(OrderItem(product, quantity))
+
+    def remove_item(self, product_id: str, quantity: int = 1) -> None:
+        if self._status != "CREATED":
+            raise InvalidStateTransitionException(self._status, f"REMOVE_ITEM({product_id})")
+        if quantity <= 0:
+            raise ValueError("Quantity must be greater than zero.")
+            
+        for index, item in enumerate(self._items):
+            if item.product.product_id == product_id:
+                if item.quantity <= quantity:
+                    self._items.pop(index)
+                else:
+                    item._quantity -= quantity
+                break
+
+    def calculate_total(self, calculator) -> float:
+        breakdown = calculator.calculate(self)
+        self._total_amount = breakdown["final_amount"]
+        return self._total_amount
+
     # Setters for strategies (Checkout properties)
     def set_delivery_method(self, delivery_method: DeliveryMethod) -> None:
         if self._status != "CREATED":
@@ -178,6 +212,9 @@ class Order:
     def confirm(self) -> None:
         if self._status != "CREATED":
             raise InvalidStateTransitionException(self._status, "CONFIRMED")
+            
+        if not self._items:
+            raise EmptyOrderException()
         
         # Guard: Deduct stock from physical products during confirmation to hold inventory
         for item in self._items:
