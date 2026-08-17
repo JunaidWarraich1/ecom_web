@@ -78,7 +78,7 @@ class Store:
             name="Ergonomic Mechanical Keyboard",
             description="Ultra-premium tactile mechanical keyboard with split-column layout, hot-swappable keys, and RGB.",
             base_price=189.99,
-            stock=15,
+            stock=150,
             weight=1.2,
             dimensions={"width": 35, "height": 15, "depth": 4}
         ))
@@ -87,7 +87,7 @@ class Store:
             name="Noise-Cancelling Headphones",
             description="Active noise cancelling wireless over-ear headphones with 40-hour battery life and custom audio tuning.",
             base_price=299.99,
-            stock=8,
+            stock=120,
             weight=0.35,
             dimensions={"width": 20, "height": 18, "depth": 8}
         ))
@@ -96,7 +96,7 @@ class Store:
             name="Coffee Mug (Premium Ceramic)",
             description="Heavy-duty double-walled ceramic travel mug that keeps drinks hot for up to 6 hours.",
             base_price=24.99,
-            stock=50,
+            stock=350,
             weight=0.4,
             dimensions={"width": 9, "height": 15, "depth": 9}
         ))
