@@ -415,3 +415,11 @@ def reset_store():
     SIMULATION_LOGS.clear()
     log_event("SYSTEM", "Store reset. Seed data re-populated.")
     return {"status": "success", "message": "Store reset successfully."}
+
+if __name__ == "__main__":
+    import uvicorn
+    import sys
+    from pathlib import Path
+    # Add project root directory to path so uvicorn reloader can import 'backend'
+    sys.path.insert(0, str(Path(__file__).parent.parent.parent))
+    uvicorn.run("backend.app.main:app", host="127.0.0.1", port=8000, reload=True)
