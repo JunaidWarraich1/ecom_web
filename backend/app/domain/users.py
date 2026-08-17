@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from backend.app.domain.exceptions import NegativeWalletBalanceException
+from app.domain.exceptions import NegativeWalletBalanceException
 
 class User(ABC):
     def __init__(self, user_id: str, name: str, email: str, role: str):

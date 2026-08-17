@@ -1,8 +1,8 @@
 from typing import Dict, List, Optional
-from backend.app.domain.products import Product, PhysicalProduct, DigitalProduct, SubscriptionProduct
-from backend.app.domain.users import Customer, RegularCustomer, PremiumCustomer, BusinessCustomer, User
-from backend.app.domain.order import Order, OrderCalculator
-from backend.app.domain.checkout import Discount, PercentageDiscount, FixedAmountDiscount, BuyOneGetOneDiscount, SeasonalDiscount
+from app.domain.products import Product, PhysicalProduct, DigitalProduct, SubscriptionProduct
+from app.domain.users import Customer, RegularCustomer, PremiumCustomer, BusinessCustomer, User
+from app.domain.order import Order, OrderCalculator
+from app.domain.checkout import Discount, PercentageDiscount, FixedAmountDiscount, BuyOneGetOneDiscount, SeasonalDiscount
 
 class Store:
     def __init__(self, name: str):
@@ -60,7 +60,7 @@ class Store:
         if not customer:
             raise ValueError(f"Customer with ID '{customer_id}' is not registered.")
             
-        from backend.app.domain.order import OrderItem
+        from app.domain.order import OrderItem
         order_items = []
         for product, qty in items:
             order_items.append(OrderItem(product, qty))

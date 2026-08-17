@@ -1,14 +1,14 @@
 from datetime import datetime
 import uuid
-from backend.app.domain.exceptions import (
+from app.domain.exceptions import (
     InvalidStateTransitionException, 
     EmptyOrderException, 
     DoubleRefundException, 
     PaymentFailedException
 )
-from backend.app.domain.products import Product
-from backend.app.domain.users import Customer
-from backend.app.domain.checkout import PaymentMethod, DeliveryMethod, Discount
+from app.domain.products import Product
+from app.domain.users import Customer
+from app.domain.checkout import PaymentMethod, DeliveryMethod, Discount
 
 class OrderItem:
     def __init__(self, product: Product, quantity: int):

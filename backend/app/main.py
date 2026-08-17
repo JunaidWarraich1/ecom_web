@@ -6,16 +6,16 @@ import uuid
 from datetime import datetime
 
 # Domain imports
-from backend.app.domain.store import Store
-from backend.app.domain.products import Product, PhysicalProduct, DigitalProduct, SubscriptionProduct
-from backend.app.domain.users import Customer, RegularCustomer, PremiumCustomer, BusinessCustomer
-from backend.app.domain.checkout import (
+from app.domain.store import Store
+from app.domain.products import Product, PhysicalProduct, DigitalProduct, SubscriptionProduct
+from app.domain.users import Customer, RegularCustomer, PremiumCustomer, BusinessCustomer
+from app.domain.checkout import (
     CreditCard, BankTransfer, DigitalWallet,
     StandardDelivery, ExpressDelivery, SameDayDelivery,
     PercentageDiscount, FixedAmountDiscount, BuyOneGetOneDiscount, SeasonalDiscount
 )
-from backend.app.domain.order import Order, OrderItem, OrderCalculator
-from backend.app.domain.exceptions import DomainException
+from app.domain.order import Order, OrderItem, OrderCalculator
+from app.domain.exceptions import DomainException
 
 # Initialize FastAPI app
 app = FastAPI(
@@ -420,6 +420,6 @@ if __name__ == "__main__":
     import uvicorn
     import sys
     from pathlib import Path
-    # Add project root directory to path so uvicorn reloader can import 'backend'
-    sys.path.insert(0, str(Path(__file__).parent.parent.parent))
-    uvicorn.run("backend.app.main:app", host="127.0.0.1", port=8000, reload=True)
+    # Add 'backend' directory to path so uvicorn reloader can import 'app'
+    sys.path.insert(0, str(Path(__file__).parent.parent))
+    uvicorn.run("app.main:app", host="127.0.0.1", port=8000, reload=True)

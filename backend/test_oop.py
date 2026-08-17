@@ -2,14 +2,14 @@ import sys
 from pathlib import Path
 
 # Add backend directory to path so app can be imported
-sys.path.insert(0, str(Path(__file__).parent.parent))
+sys.path.insert(0, str(Path(__file__).parent))
 
-from backend.app.domain.store import Store
-from backend.app.domain.products import PhysicalProduct, DigitalProduct
-from backend.app.domain.users import RegularCustomer, PremiumCustomer
-from backend.app.domain.checkout import CreditCard, StandardDelivery, ExpressDelivery, PercentageDiscount, FixedAmountDiscount
-from backend.app.domain.order import Order, OrderItem, OrderCalculator
-from backend.app.domain.exceptions import (
+from app.domain.store import Store
+from app.domain.products import PhysicalProduct, DigitalProduct
+from app.domain.users import RegularCustomer, PremiumCustomer
+from app.domain.checkout import CreditCard, StandardDelivery, ExpressDelivery, PercentageDiscount, FixedAmountDiscount
+from app.domain.order import Order, OrderItem, OrderCalculator
+from app.domain.exceptions import (
     InsufficientStockException,
     InvalidStateTransitionException,
     EmptyOrderException,

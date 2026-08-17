@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from backend.app.domain.exceptions import InsufficientStockException
+from app.domain.exceptions import InsufficientStockException
 
 class Product(ABC):
     def __init__(self, product_id: str, name: str, description: str, base_price: float):

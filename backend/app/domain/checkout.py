@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from backend.app.domain.exceptions import PaymentFailedException, InvalidDiscountException
+from app.domain.exceptions import PaymentFailedException, InvalidDiscountException
 
 class PaymentMethod(ABC):
     @abstractmethod
